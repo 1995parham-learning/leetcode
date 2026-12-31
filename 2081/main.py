@@ -1,5 +1,5 @@
 import itertools
-from typing import Generator
+from collections.abc import Generator
 
 
 def palindrome_numbers() -> Generator[int]:
@@ -20,8 +20,7 @@ def palindrome_numbers() -> Generator[int]:
     This ensures that palindromes are generated in strictly numerical ascending order.
     """
     # Step 1: Yield single-digit palindromes (0-9)
-    for i in range(10):
-        yield i
+    yield from range(10)
 
     # Step 2: Generate multi-digit palindromes based on length
     current_length = 2  # Start with palindromes of length 2

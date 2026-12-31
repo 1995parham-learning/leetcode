@@ -1,9 +1,9 @@
-from typing import List
+import itertools
 
 
 class Solution:
-    def isArraySpecial(self, nums: List[int]) -> bool:
-        for i, j in zip(nums, nums[1:]):
+    def isArraySpecial(self, nums: list[int]) -> bool:
+        for i, j in itertools.pairwise(nums):
             if i % 2 == j % 2:
                 return False
         return True
